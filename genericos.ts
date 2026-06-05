@@ -1,19 +1,21 @@
-interface IPrueba3<T>{
-    data:T
+interface IPrueba3<T> {
+    data: T
 }
 
-interface IData<T>{
-    name:string
-    email:T
+interface IData<T> {
+    name: string
+    email: T
 }
-type conBool=IPrueba3<boolean>
-type conString=IPrueba3<string>
-const x_prueba:conBool
-const y_prueba:conString
+type conBool = IPrueba3<boolean>
+type conString = IPrueba3<string>
 
-type UserState=IPrueba3<IData<string>>
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const x_prueba: conBool = { data: true }
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const y_prueba: conString = { data: "" }
 
-const yz_prueba:UserState
+type UserState = IPrueba3<IData<string>>
 
-yz_prueba.data.name="Value"
+const yz_prueba: UserState = { data: { name: "", email: "" } }
 
+yz_prueba.data.name = "Value"
